@@ -76,6 +76,17 @@ protocol/feature → minor.
 Doses and protocols are the author's (Dr Vignesh N, paediatrician). Don't change a dose,
 maximum or protocol step unless asked; flag suspected errors instead.
 
+## Android / Play Store
+- Packaged as a **TWA** (PWABuilder or Bubblewrap) under the PediaOS developer account;
+  the app just loads er.pediaos.com. **Package ID:** `com.pediaos.er.twa`.
+- `twa-manifest.json` holds the Bubblewrap settings; `store/` holds the Play listing copy
+  (`play-listing.md`), feature graphic and screenshots (also referenced by the web manifest).
+- `.well-known/assetlinks.json` must list the SHA-256 of the Play **app signing** key (and the
+  upload key) for `com.pediaos.er.twa`; it does not exist until the author supplies them.
+  `.nojekyll` must stay so GitHub Pages serves `.well-known/`.
+- Never commit keystores or signing passwords (`.gitignore` covers `*.keystore`, `*.jks`).
+  Bump `appVersionCode` for every uploaded `.aab`.
+
 ## Testing
 - **Run `node tests/check.mjs` before every push** (and `node tests/check.mjs preview` for a
   preview). No dependencies. It recomputes golden doses/volumes with the app's own dose code,
