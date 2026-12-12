@@ -46,7 +46,7 @@ WHAT IT DOES
   dehydration, PECARN head injury, burns fluids, maintenance fluids and normal
   vital signs by age.
 • References on every protocol, linked to the source guidelines and trials.
-• Voice commands and read-aloud, Night / Day / Bright (sunlight) modes,
+• Voice commands and read-aloud, Navy / Day / Bright (sunlight) modes,
   adjustable text size, phone and tablet layouts.
 • New patient button; patient details are kept only while the app is open.
 • Works fully offline once opened. No account, no ads, no tracking.
@@ -91,8 +91,8 @@ Screenshots are 1080×2160 (9:18). Play needs at least 2 phone screenshots.
 2. **Package For Stores → Android → Generate Package**, then open **Options**:
    - Package ID: `com.pediaos.er.twa`
    - App name: `Pediatric ER Companion` · Launcher name: `Ped ER`
-   - App version `1.3.7`, version code `1`
-   - Status bar / theme colour `#0B1F3A`, splash background `#F5F7FA`
+   - App version `1.3.8`, version code `1`
+   - Status bar / theme colour `#0B1F3A`, splash background `#0B1220`
    - Signing key: **Create new** (or reuse your PediaOS key if you prefer one key for all apps).
 3. Download the zip. It contains the signed `.aab`, the `.apk` for testing, the
    **signing key + passwords** and an `assetlinks.json`.
