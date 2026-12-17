@@ -6,7 +6,7 @@
 <title>Pediatric ER Companion</title>
 <!--
   Pediatric ER Companion — © 2026 Dr Vignesh N. All rights reserved.
-  Version: every "v1.3.8" in this file (top bar, disclaimer, footer) + CACHE in sw.js. Bump all together.
+  Version: every "v1.3.9" in this file (top bar, disclaimer, footer) + CACHE in sw.js. Bump all together.
 -->
 <meta name="description" content="Pediatric ER Companion — weight-based emergency protocols and doses for children, based on international paediatric guidelines.">
 <meta name="theme-color" content="#0B1F3A">
@@ -65,6 +65,7 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .wrap{max-width:64rem;margin:0 auto}
 :root[data-app-theme="bright"] .phase h2,:root[data-app-theme="bright"] .dose .drug{font-weight:800}
 
@@ -72,7 +73,7 @@ button{cursor:pointer}
 .bar{position:sticky;top:0;z-index:20;background:#0B1F3A;color:#FFFFFF;border-bottom:1px solid #0B1F3A;padding-top:env(safe-area-inset-top,0px)}
 :root[data-app-theme="night"] .bar{border-bottom-color:#26355A}
 .barin{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand tools" "pt pt";align-items:center;gap:.5rem;padding:.625rem 1rem}
-.brand{grid-area:brand;display:flex;align-items:center;gap:.625rem;min-width:0;color:inherit;text-decoration:none}
+.brand{grid-area:brand;display:flex;align-items:center;gap:.625rem;min-width:0;min-height:44px;color:inherit;text-decoration:none}
 .brand>span{min-width:0}
 .brand svg{width:2.125rem;height:2.125rem;flex:none}
 .bname{display:block;color:#FFFFFF;font-weight:700;font-size:1rem;letter-spacing:-0.015em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -160,7 +161,7 @@ main{padding:1rem 1rem 2rem}
 .search input:focus-visible{outline:none}
 h2.sub{margin:1.375rem 0 .5rem;font-size:.6875rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem}
-.chip{min-height:max(2.5rem,40px);padding:0 .875rem;border-radius:99px;border:var(--bw) solid var(--line);background:var(--surface);font-size:.875rem;font-weight:500;color:var(--ink)}
+.chip{min-height:max(2.5rem,44px);padding:0 .875rem;border-radius:99px;border:var(--bw) solid var(--line);background:var(--surface);font-size:.875rem;font-weight:500;color:var(--ink)}
 .chip:hover{border-color:var(--accent);color:var(--accent)}
 .bands{display:flex;flex-direction:column;gap:.75rem}
 .band{background:var(--surface);border:var(--bw) solid var(--line);border-radius:.75rem;overflow:hidden;box-shadow:var(--shadow)}
@@ -248,7 +249,11 @@ body.mode-mobile .barin{grid-template-columns:minmax(0,1fr) auto;grid-template-a
 .tabs{margin-top:.875rem}
 .tabs button{min-height:max(2.5rem,44px);font-size:.875rem;display:flex;align-items:center;justify-content:center;gap:.3125rem}
 .tabs .cnt{font-size:.6875rem;font-weight:600;color:var(--muted);background:var(--soft);border-radius:99px;padding:0 .375rem}
-.tabs button[aria-pressed="true"] .cnt{background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent)}
+.tabs button[aria-selected="true"]{background:var(--pressed);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(15,23,42,.14)}
+:root[data-app-theme="bright"] .tabs button[aria-selected="true"]{color:#FFFFFF}
+.tabs{flex-wrap:wrap}
+.tabs button{flex:1 1 auto;min-width:min-content}
+.tabs button[aria-selected="true"] .cnt{background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent)}
 .newp{display:inline-block;margin-left:.375rem;padding:0 .375rem;border-radius:99px;background:var(--warn-bg);color:var(--warn-ink);font-size:.625rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle;line-height:1.6}
 .newdot{width:.4375rem;height:.4375rem;border-radius:50%;background:#F79009}
 .pvbanner,.pvnote{padding:.625rem .875rem;border-radius:.625rem;background:var(--warn-bg);color:var(--warn-ink);border:var(--bw) solid var(--warn-line);font-size:.8125rem;font-weight:500;max-width:46rem}
@@ -263,7 +268,7 @@ h2.dh{margin:1.25rem 0 .375rem;font-size:.6875rem;font-weight:600;letter-spacing
 .dose .vol b{color:var(--dose)}
 .dind{margin:.75rem 0 0;font-weight:600;font-size:.9375rem}
 .dnote{margin:.5rem 0;font-size:.875rem;color:var(--muted);max-width:46rem}
-.stog{display:flex;align-items:center;gap:.5rem;margin:.25rem 0 .75rem;font-weight:500;font-size:.9375rem;cursor:pointer}
+.stog{display:flex;align-items:center;gap:.5rem;min-height:44px;margin:.25rem 0 .75rem;font-weight:500;font-size:.9375rem;cursor:pointer}
 .stog input{width:1.25rem;height:1.25rem;accent-color:var(--accent)}
 .sres{position:sticky;top:calc(var(--barH,8rem) + .5rem);z-index:3;margin:.5rem 0 1rem;padding:.75rem 1rem;max-width:46rem;
   border-radius:.75rem;border:var(--bw) solid var(--line);border-left:4px solid var(--faint);background:var(--surface);box-shadow:0 6px 18px rgba(15,23,42,.08)}
@@ -334,7 +339,8 @@ h2.dh{margin:1.25rem 0 .375rem;font-size:.6875rem;font-weight:600;letter-spacing
 
 /* ---------- Footer ---------- */
 .site-foot{border-top:var(--bw) solid var(--line);background:var(--surface);padding:1.5rem 1rem calc(1.5rem + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:.8125rem}
-.site-foot .wrap{display:grid;gap:.5rem;justify-items:center;text-align:center}
+.site-foot .wrap{display:grid;gap:.5rem;justify-items:center;text-align:center;min-width:0}
+.site-foot .wrap>*{max-width:100%;overflow-wrap:anywhere}
 .site-foot p{margin:0}
 .site-foot strong{color:var(--ink)}
 .linkbtn{border:0;background:none;padding:.625rem .125rem;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px;font-size:inherit}
@@ -383,7 +389,7 @@ h2.dh{margin:1.25rem 0 .375rem;font-size:.6875rem;font-weight:600;letter-spacing
   <div class="gbox">
     <div class="ghead">
       <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#1D4ED8"/><path d="M41 24h18v17h17v18H59v17H41V59H24V41h17z" fill="#fff"/></svg>
-      <h2 id="gTitle">Pediatric ER Companion<span class="gbadge">v1.3.8</span></h2>
+      <h2 id="gTitle">Pediatric ER Companion<span class="gbadge">v1.3.9</span></h2>
     </div>
     <p class="gsub">Paediatric emergency decision-support · international guideline-based</p>
     <div class="gcard">
@@ -426,7 +432,7 @@ h2.dh{margin:1.25rem 0 .375rem;font-size:.6875rem;font-weight:600;letter-spacing
   <div class="wrap barin">
     <a class="brand" href="./" aria-label="Pediatric ER Companion — home">
       <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#1D4ED8"/><path d="M41 24h18v17h17v18H59v17H41V59H24V41h17z" fill="#fff"/></svg>
-      <span><span class="bname">Pediatric ER Companion</span><span class="bsub"><span class="ver">v1.3.8</span> · by Dr Vignesh N</span></span>
+      <span><span class="bname">Pediatric ER Companion</span><span class="bsub"><span class="ver">v1.3.9</span> · by Dr Vignesh N</span></span>
     </a>
     <div class="pt">
       <label class="wt"><span class="l">Weight</span><span class="wv"><input id="w" type="number" inputmode="decimal" min="0.5" max="150" step="0.1" placeholder="--" aria-label="Weight in kg"><b>kg</b></span></label>
@@ -458,6 +464,7 @@ h2.dh{margin:1.25rem 0 .375rem;font-size:.6875rem;font-weight:600;letter-spacing
 </header>
 
 <main class="wrap">
+  <h1 class="sr-only">Pediatric ER Companion</h1>
   <section id="home">
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search a condition, drug or score" aria-label="Search conditions, drugs and scores" autocomplete="off"></label>
     <div id="homeList"></div>
@@ -467,7 +474,7 @@ h2.dh{margin:1.25rem 0 .375rem;font-size:.6875rem;font-weight:600;letter-spacing
 
 <footer class="site-foot">
   <div class="wrap">
-    <p><strong>Pediatric ER Companion</strong> <span class="ver">v1.3.8</span> · Created by <strong>Dr Vignesh N</strong>, PediaOS</p>
+    <p><strong>Pediatric ER Companion</strong> <span class="ver">v1.3.9</span> · Created by <strong>Dr Vignesh N</strong>, PediaOS</p>
     <p>Decision-support aid for trained clinicians. Verify every dose against the cited guidelines and your unit protocol. <button class="linkbtn" type="button" data-disclaimer>Read the disclaimer</button> · <button class="linkbtn" type="button" data-guide>How to use</button></p>
     <a class="sister" href="https://cbc.pediaos.com/" target="_blank" rel="noopener">
       <span class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 100 100"><polygon points="34,18 34,53.2 43.6,53.2 43.6,82 66,43.6 53.2,43.6 66,18" fill="#ffb020"/></svg></span>
@@ -1668,7 +1675,7 @@ function renderHome(){
     if(m.d.length) h += `<h2 class="sub">Drugs</h2><div class="band">${m.d.map(d=>rowD(d, clsOf(d.cls).name)).join("")}</div>`;
     if(m.s.length) h += `<h2 class="sub">Scores &amp; calculators</h2><div class="band">${m.s.map(s=>rowS(s, s.grp==="calc"?"Calculator":"Score")).join("")}</div>`;
   } else {
-    h += `<div class="seg tabs" role="tablist" aria-label="Sections">${SECS.map(s=>`<button type="button" role="tab" data-sec="${s.id}" aria-selected="${sec===s.id}" aria-pressed="${sec===s.id}">${s.l}<span class="cnt">${s.n()}</span>${PREVIEW&&NEWSEC.has(s.id)?'<span class="newdot" title="New"></span>':""}</button>`).join("")}</div>`;
+    h += `<div class="seg tabs" role="tablist" aria-label="Sections">${SECS.map(s=>`<button type="button" role="tab" data-sec="${s.id}" aria-selected="${sec===s.id}">${s.l}<span class="cnt">${s.n()}</span>${PREVIEW&&NEWSEC.has(s.id)?'<span class="newdot" title="New"></span>':""}</button>`).join("")}</div>`;
     if(sec==="a"){
       const il = (a,id,label,on) => `<button class="ilink" data-${a}="${id}"${on?' aria-current="true"':''}><span>${label}</span></button>`;
       const ig = (name,c,links) => links.length ? `<div class="idxg"><div class="idxt" style="--c:${c}"><span>${esc(name)}</span><b>${links.length}</b></div><div class="ilinks">${links.join("")}</div></div>` : "";
@@ -2055,7 +2062,7 @@ try{ const t=JSON.parse(sessionStorage.getItem("percPt")||"null");
     if(t.SA) Object.assign(SA, t.SA); if(t.tbsa) tbsa=t.tbsa; } }catch(e){}
 try{ const s=JSON.parse(localStorage.getItem("perc")||"null");
   if(s){ if(Array.isArray(s.pins)) pins=s.pins; if(s.theme) theme=s.theme;
-    if(s.layout==="land") s.layout="tab"; /* Landscape was removed in v1.3.8 */
+    if(s.layout==="land") s.layout="tab"; /* Landscape was removed in v1.3.9 */
     if(LAYOUTS.includes(s.layout)) layout=s.layout; if(["a","p","d","s"].includes(s.sec)) sec=s.sec; if(TS.includes(s.ts)) tscale=s.ts; } }catch(e){}
 applyTheme();
 applyTS();
