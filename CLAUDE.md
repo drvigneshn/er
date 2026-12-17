@@ -39,6 +39,21 @@ Sister app of Code Blue Companion (`drvigneshn/cbc`, https://cbc.pediaos.com).
   saved `land` is read as `tab`.
 - Footer carries the shared `.pmark` "A PediaOS product" mark (same in CBC and PALS).
 - Weight checks: outside 0.5–150 kg is rejected; <2 or >100 kg shows "verify".
+- **Design rules from the v1.3.9–1.3.12 audit** (each cites the screen that triggered it):
+  - Character: a calm clinical instrument; the dose for this child is the focal point of every
+    protocol and drug page. No gradients, glass, emoji or decorative motion in the app.
+  - Dose cards are fill + 4px colour stripe, no border (Bright keeps a border for contrast); the
+    dose value is 22px. *Trigger: every dose card stacked border + stripe + fill (protocol pages).*
+  - Red means danger only. A dose cap is a muted "max dose". *Trigger: anaphylaxis at 60 kg showed
+    "capped at max" in alarm red beside a correct dose.*
+  - Secondary navigation (Back, Pin) is a ghost button. *Trigger: an outlined accent "Pinned"
+    button competed with the protocol title.*
+  - Wide start screen: search (max 36rem) and section tabs share one row; index groups flow in CSS
+    columns, never a rigid grid. *Trigger: 1,300px-wide search and tab bars, and large holes under
+    short groups on the desktop All index.*
+  - Tabs use role="tab" + aria-selected only (aria-pressed is invalid there). Targets ≥44px.
+    The top bar and tabs must wrap, not overflow, at 200% text (`--ts:2`).
+  - Footnotes help the user act; they don't explain the system.
 - Navigation lives in the URL hash — `#p/<id>`, `#d/<id>`, `#s/<id>` — via `nav()` /
   `route()` / `popstate`, so refresh keeps the page and the phone back button works.
 - Storage: preferences (pins, theme, layout, text size, tab) in `localStorage perc`;
