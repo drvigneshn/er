@@ -6,7 +6,7 @@
 <title>Pediatric ER Companion</title>
 <!--
   Pediatric ER Companion — © 2026 Dr Vignesh N. All rights reserved.
-  Version: every "v1.3.12" in this file (top bar, disclaimer, footer) + CACHE in sw.js. Bump all together.
+  Version: every "v1.4.0" in this file (top bar, disclaimer, footer) + CACHE in sw.js. Bump all together.
 -->
 <meta name="description" content="Pediatric ER Companion — weight-based emergency protocols and doses for children, based on international paediatric guidelines.">
 <meta name="theme-color" content="#0B1F3A">
@@ -204,17 +204,37 @@ h1{margin:.375rem 0 .25rem;font-size:1.75rem;line-height:1.15;font-weight:700;le
 .estnote{background:var(--warn-bg);color:var(--warn-ink);border:var(--bw) solid var(--warn-line)}
 #proto{container-type:inline-size}
 .phase{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:0 1rem;border-top:var(--bw) solid var(--line);padding:1rem 0}
-.time{padding-top:.1875rem;font-size:.75rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
 .phase h2{margin:0 0 .375rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-size:1.0625rem;font-weight:var(--strong);letter-spacing:-0.01em}
 .say{flex:none;min-height:max(2.5rem,40px);padding:0 .625rem;border-radius:.5rem;border:var(--bw) solid var(--line);background:var(--surface);color:var(--accent);font-size:.75rem;font-weight:600}
-.phase.speaking{background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:.625rem}
+.phase.speaking,.phase.cur{background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:.625rem;margin-inline:-.625rem;padding-inline:.625rem;border-top-color:transparent}
+/* Now strip: the current step and its lead action for this child, with Back/Next */
+.now{z-index:4;margin:0 0 .75rem;padding:.625rem .75rem .625rem .875rem;max-width:46rem;background:var(--surface);border:var(--bw) solid var(--line);border-left:4px solid var(--accent);border-radius:.625rem;box-shadow:0 6px 16px -12px rgba(15,23,42,.5)}
+@media (min-height:560px){ .now{position:sticky;top:calc(var(--barH,8rem) + .5rem)} }
+.now-top{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.now-lbl{flex:1 1 12rem;min-width:0;font-size:.75rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.now-lbl b{color:var(--muted);font-weight:600}
+.now-h{display:block;margin-top:.0625rem;font-size:.9375rem;font-weight:var(--strong);letter-spacing:-0.01em;text-transform:none;color:var(--ink)}
+.now-nav{display:flex;gap:.375rem;margin-left:auto}
+.now-nav button{min-height:44px;min-width:44px;padding:0 .75rem;border-radius:.5rem;border:var(--bw) solid var(--line);background:var(--surface);color:var(--ink);font-size:.875rem;font-weight:600}
+.now-nav button.nx{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.now-nav button:disabled{opacity:.45;cursor:default}
+.now-do{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,max-content);gap:.125rem .875rem;align-items:baseline;margin-top:.5rem;padding-top:.5rem;border-top:var(--bw) solid var(--line)}
+.now-do .drug{font-weight:600;font-size:.9375rem}
+.now-do .calc{font-size:1.375rem;font-weight:700;text-align:right;color:var(--dose);letter-spacing:-0.01em}
+.now-do .rule{grid-column:1/-1;font-size:.8125rem;color:var(--muted)}
+.now-do .txt{grid-column:1/-1;font-size:.9375rem}
+.now-do .more{grid-column:1/-1;font-size:.75rem;color:var(--muted)}
+.time{position:relative;cursor:pointer;background:none;border:0;padding:.1875rem 0 0;font:inherit;font-size:.75rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);text-align:left;align-self:start;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .375rem}
+.time::before{content:"";position:absolute;inset:-.75rem -.5rem}  /* 44px tap area without adding height */
+.time:hover{text-decoration:underline;text-underline-offset:3px}
+.phase.cur .time::after{content:"Now";padding:0 .3125rem;border-radius:.25rem;background:var(--accent);color:var(--on-accent);font-size:.6875rem;letter-spacing:.04em;line-height:1.35rem}
 .phase ul{margin:0;padding-left:1.125rem}
 .phase li{margin:.1875rem 0;max-width:46rem;font-size:.9375rem}
-.dose{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.125rem .875rem;margin:.5rem 0;padding:.625rem .875rem;max-width:46rem;
+.dose{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,max-content);gap:.125rem .875rem;margin:.5rem 0;padding:.625rem .875rem;max-width:46rem;
   background:var(--dose-bg);border-left:4px solid var(--dose-line);border-radius:.625rem}
 :root[data-app-theme="bright"] .dose{border:var(--bw) solid var(--line);border-left:4px solid var(--dose-line)}
 .dose .drug{font-weight:600;font-size:.9375rem}
-.dose .calc{font-size:1.375rem;font-weight:700;text-align:right;color:var(--dose);white-space:nowrap;letter-spacing:-0.01em}
+.dose .calc{font-size:1.375rem;font-weight:700;text-align:right;color:var(--dose);letter-spacing:-0.01em}
 .dose .rule,.dose .note{font-size:.8125rem;color:var(--muted)}
 .dose .capped{color:var(--muted);font-size:.75rem;font-weight:600;text-align:right}
 .recipe{margin:.5rem 0;padding:.625rem .875rem;max-width:46rem;font-size:.9375rem;border:var(--bw) dashed var(--line);border-radius:.625rem}
@@ -229,7 +249,7 @@ h1{margin:.375rem 0 .25rem;font-size:1.75rem;line-height:1.15;font-weight:700;le
 .foot{margin-top:1.5rem;font-size:.8125rem;color:var(--muted);max-width:46rem}
 @media (max-width:560px){
   .gbox{padding:.875rem .875rem .75rem} .gbox p{font-size:.8125rem;margin-bottom:.4375rem}
-  .phase{grid-template-columns:1fr}
+  .phase{grid-template-columns:minmax(0,1fr)}
   .time{padding:0 0 .125rem}
   h1{font-size:1.5rem}
 }
@@ -252,7 +272,7 @@ body.wide #home>.search{grid-row:1}
 @media (min-width:1100px){ body.wide .bands{grid-template-columns:repeat(3,minmax(0,1fr))} }
 body.mode-mobile .wrap{max-width:36rem}
 body.mode-mobile .bands{display:flex;align-items:stretch}
-body.mode-mobile .phase{grid-template-columns:1fr}
+body.mode-mobile .phase{grid-template-columns:minmax(0,1fr)}
 body.mode-mobile .barin{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand tools" "pt pt"}
 
 /* ---------- v1.2: sections, drug library, scores ---------- */
@@ -400,7 +420,7 @@ h2.dh{margin:1.25rem 0 .375rem;font-size:.6875rem;font-weight:600;letter-spacing
   <div class="gbox">
     <div class="ghead">
       <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#1D4ED8"/><path d="M41 24h18v17h17v18H59v17H41V59H24V41h17z" fill="#fff"/></svg>
-      <h2 id="gTitle">Pediatric ER Companion<span class="gbadge">v1.3.12</span></h2>
+      <h2 id="gTitle">Pediatric ER Companion<span class="gbadge">v1.4.0</span></h2>
     </div>
     <p class="gsub">Paediatric emergency decision-support · international guideline-based</p>
     <div class="gcard">
@@ -441,9 +461,9 @@ h2.dh{margin:1.25rem 0 .375rem;font-size:.6875rem;font-weight:600;letter-spacing
 
 <header class="bar">
   <div class="wrap barin">
-    <a class="brand" href="./" aria-label="Pediatric ER Companion — home">
+    <a class="brand" href="./">
       <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#1D4ED8"/><path d="M41 24h18v17h17v18H59v17H41V59H24V41h17z" fill="#fff"/></svg>
-      <span><span class="bname">Pediatric ER Companion</span><span class="bsub"><span class="ver">v1.3.12</span> · by Dr Vignesh N</span></span>
+      <span><span class="bname">Pediatric ER Companion</span><span class="bsub"><span class="ver">v1.4.0</span> · by Dr Vignesh N</span></span><span class="sr-only"> — home</span>
     </a>
     <div class="pt">
       <label class="wt"><span class="l">Weight</span><span class="wv"><input id="w" type="number" inputmode="decimal" min="0.5" max="150" step="0.1" placeholder="--" aria-label="Weight in kg"><b>kg</b></span></label>
@@ -485,7 +505,7 @@ h2.dh{margin:1.25rem 0 .375rem;font-size:.6875rem;font-weight:600;letter-spacing
 
 <footer class="site-foot">
   <div class="wrap">
-    <p><strong>Pediatric ER Companion</strong> <span class="ver">v1.3.12</span> · Created by <strong>Dr Vignesh N</strong>, PediaOS</p>
+    <p><strong>Pediatric ER Companion</strong> <span class="ver">v1.4.0</span> · Created by <strong>Dr Vignesh N</strong>, PediaOS</p>
     <p>Decision-support aid for trained clinicians. Verify every dose against the cited guidelines and your unit protocol. <button class="linkbtn" type="button" data-disclaimer>Read the disclaimer</button> · <button class="linkbtn" type="button" data-guide>How to use</button></p>
     <a class="sister" href="https://cbc.pediaos.com/" target="_blank" rel="noopener">
       <span class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 100 100"><polygon points="34,18 34,53.2 43.6,53.2 43.6,82 66,43.6 53.2,43.6 66,18" fill="#ffb020"/></svg></span>
@@ -1612,6 +1632,7 @@ const byId = id => P.find(p=>p.id===id);
 
 const $ = s=>document.querySelector(s);
 const wIn = $("#w");
+let stepMem=null; /* current step of the open protocol, restored after a refresh (session only) */
 let W=null, cur=null, pins=["resus","se","ana","dka"], theme=null, voiceOn=false, speakIdx=0;
 
 function f(n){ if(n>=100) return Math.round(n).toLocaleString("en-IN"); if(n>=10) return (Math.round(n*10)/10).toString(); return (Math.round(n*100)/100).toString(); }
@@ -1712,6 +1733,29 @@ function renderHome(){
 }
 
 /* ---------- protocol ---------- */
+/* Now strip: the current step's lead item (the first item of the phase, as authored), for this
+   child's weight. Shares speakIdx with read-aloud, so "next" by voice moves it too. */
+function nowHTML(p){
+  const n=p.phases.length, i=Math.min(speakIdx,n-1), ph=p.phases[i];
+  const lead=ph.items.find(it=>!(it&&it.warn)), rest=ph.items.filter(it=>it!==lead && !(it&&it.warn)).length;
+  let body;
+  if(typeof lead==="string") body=`<span class="txt">${lead}</span>`;
+  else if(lead.rec) body=`<span class="txt">${W?lead.rec(W):"Enter weight to calculate."}</span>`;
+  else { const d=doseCalc(lead); body=`<span class="drug">${lead.d}</span><span class="calc">${d.noW?"Enter weight":d.calc}</span><span class="rule">${d.rule} · ${lead.r}${d.cap?" · max dose":""}</span>`; }
+  return `<section class="now" aria-label="Current step" aria-live="polite"><div class="now-top"><span class="now-lbl">Now · ${ph.t} <b>· Step ${i+1} of ${n}</b><span class="now-h">${ph.h}</span></span>
+    <span class="now-nav"><button type="button" data-prev${i===0?" disabled":""}><span aria-hidden="true">‹ </span>Back</button><button type="button" class="nx" data-next${i===n-1?" disabled":""}>Next<span aria-hidden="true"> ›</span></button></span></div>
+    <div class="now-do">${body}${rest?`<span class="more">+ ${rest} more in this step below</span>`:""}</div></section>`;
+}
+function goStep(i,focusSel){
+  const p=byId(cur); if(!p) return;
+  i=Math.max(0,Math.min(p.phases.length-1,i)); if(i===speakIdx && !focusSel) return;
+  speakIdx=i; save();
+  if(voiceOn) readPhase(i); else renderProto();
+  const el=document.getElementById("ph"+i), strip=$(".now");
+  if(el){ const off=(strip&&getComputedStyle(strip).position==="sticky")?strip.getBoundingClientRect().bottom+8:($(".bar").getBoundingClientRect().bottom+8);
+    const y=el.getBoundingClientRect().top-off; if(y<0||y>innerHeight*0.5) window.scrollBy({top:y,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); }
+  if(focusSel){ const b=$(focusSel); if(b && !b.disabled) b.focus({preventScroll:true}); else $(".now-nav button:not(:disabled)")?.focus({preventScroll:true}); }
+}
 function renderProto(){
   const p = byId(cur), g = groupOf(cur), pinned = pins.includes(cur), dz = DRUGS.filter(d=>(d.p||[]).includes(cur));
   $("#proto").innerHTML = `<div class="phead"><button class="back" data-home>← All conditions</button>
@@ -1719,9 +1763,9 @@ function renderProto(){
     <span class="tag" style="--c:${g.c}">${esc(g.name)}</span>
     <h1>${p.name}</h1><p class="src">${p.src}</p>` +
     (PREVIEW&&NEWP.has(cur) ? `<div class="pvnote">New protocol — pending review by Dr Vignesh N.</div>` : "") +
-    wtNote() +
+    wtNote() + nowHTML(p) +
     `<div class="phases">` +
-    p.phases.map((ph,i)=>`<section class="phase${voiceOn&&i===speakIdx&&speaking?" speaking":""}"><div class="time">${ph.t}</div><div><h2>${ph.h}${voiceOn?`<button class="say" data-say="${i}">Read aloud</button>`:""}</h2><ul>${ph.items.map(itemHTML).join("")}</ul></div></section>`).join("").replace(/<ul><\/ul>/g,"") +
+    p.phases.map((ph,i)=>`<section class="phase${i===speakIdx?" cur":""}${voiceOn&&i===speakIdx&&speaking?" speaking":""}" id="ph${i}"><button type="button" class="time" data-step="${i}" title="Make this the current step"${i===speakIdx?' aria-current="step"':''}>${ph.t}</button><div><h2>${ph.h}${voiceOn?`<button class="say" data-say="${i}">Read aloud</button>`:""}</h2><ul>${ph.items.map(itemHTML).join("")}</ul></div></section>`).join("").replace(/<ul><\/ul>/g,"") +
     `</div>` +
     (dz.length ? `<h2 class="dh">Drug library</h2><div class="chips">${dz.map(d=>`<button class="chip" data-opend="${d.id}">${d.n}</button>`).join("")}</div>` : "") +
     refsHTML(REFS[cur]||[]) +
@@ -1860,7 +1904,7 @@ function nav(h){
 }
 function route(){
   const m = location.hash.match(/^#([pds])\/([\w-]+)$/), t = m&&m[1], id = m&&m[2];
-  if(t==="p" && byId(id)){ if(cur!==id) speakIdx=0; cur=id; det="p"; curD=curS=null; }
+  if(t==="p" && byId(id)){ if(cur!==id){ speakIdx = stepMem&&stepMem.p===id ? Math.min(stepMem.i, byId(id).phases.length-1) : 0; stepMem=null; } cur=id; det="p"; curD=curS=null; }
   else if(t==="d" && dById(id)){ stopSpeech(); cur=null; det="d"; curD=id; curS=null; }
   else if(t==="s" && sById(id)){ stopSpeech(); cur=null; det="s"; curS=id; curD=null; }
   else { if(det) stopSpeech(); cur=null; det=null; curD=curS=null; }
@@ -1876,7 +1920,7 @@ function goHome(){ if(history.state && history.state.app && history.state.prev==
 let toastT=null;
 function toast(msg){ const t=$("#toast"); t.textContent=msg; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>{ t.hidden=true; }, 2600); }
 function newPatient(){
-  W=null; est=false; wIn.value=""; $("#age").value=""; tbsa="";
+  W=null; est=false; wIn.value=""; $("#age").value=""; tbsa=""; speakIdx=0; stepMem=null;
   Object.keys(SA).forEach(k=>delete SA[k]);
   try{ sessionStorage.removeItem("percPt"); }catch(e){}
   stopSpeech(); save(); wNote(); nav("");
@@ -2042,6 +2086,9 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-home]")){ goHome(); return; }
   if(e.target.closest("[data-pin]")){ pins = pins.includes(cur)?pins.filter(x=>x!==cur):[...pins,cur]; save(); renderProto(); return; }
   const s=e.target.closest("[data-say]"); if(s){ readPhase(+s.dataset.say); return; }
+  if(e.target.closest("[data-next]")){ goStep(speakIdx+1,"[data-next]"); return; }
+  if(e.target.closest("[data-prev]")){ goStep(speakIdx-1,"[data-prev]"); return; }
+  const st=e.target.closest("[data-step]"); if(st){ goStep(+st.dataset.step); return; }
   const th=e.target.closest("[data-set-theme]"); if(th){ theme=th.dataset.setTheme; save(); applyTheme(); return; }
   const ly=e.target.closest("[data-layout]"); if(ly){ layout=ly.dataset.layout; save(); applyLayoutBtns(); show(cur?"proto":"home"); return; }
   const tz=e.target.closest("[data-ts]"); if(tz){ stepTS(+tz.dataset.ts); return; }
@@ -2066,14 +2113,14 @@ $("#newPt").addEventListener("click",newPatient);
 
 function save(){
   try{ localStorage.setItem("perc",JSON.stringify({pins,theme,layout,ts:tscale,sec})) }catch(e){}
-  try{ sessionStorage.setItem("percPt",JSON.stringify({W,est,age:$("#age").value,SA,tbsa})) }catch(e){}
+  try{ sessionStorage.setItem("percPt",JSON.stringify({W,est,age:$("#age").value,SA,tbsa,step:cur?{p:cur,i:speakIdx}:stepMem})) }catch(e){}
 }
 try{ const t=JSON.parse(sessionStorage.getItem("percPt")||"null");
   if(t){ if(t.W){W=t.W; wIn.value=t.W; est=!!t.est; if(est && t.age) $("#age").value=t.age;}
-    if(t.SA) Object.assign(SA, t.SA); if(t.tbsa) tbsa=t.tbsa; } }catch(e){}
+    if(t.SA) Object.assign(SA, t.SA); if(t.tbsa) tbsa=t.tbsa; if(t.step) stepMem=t.step; } }catch(e){}
 try{ const s=JSON.parse(localStorage.getItem("perc")||"null");
   if(s){ if(Array.isArray(s.pins)) pins=s.pins; if(s.theme) theme=s.theme;
-    if(s.layout==="land") s.layout="tab"; /* Landscape was removed in v1.3.12 */
+    if(s.layout==="land") s.layout="tab"; /* Landscape was removed in v1.4.0 */
     if(LAYOUTS.includes(s.layout)) layout=s.layout; if(["a","p","d","s"].includes(s.sec)) sec=s.sec; if(TS.includes(s.ts)) tscale=s.ts; } }catch(e){}
 applyTheme();
 applyTS();

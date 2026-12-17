@@ -54,6 +54,11 @@ Sister app of Code Blue Companion (`drvigneshn/cbc`, https://cbc.pediaos.com).
   - Tabs use role="tab" + aria-selected only (aria-pressed is invalid there). Targets ≥44px.
     The top bar and tabs must wrap, not overflow, at 200% text (`--ts:2`).
   - Footnotes help the user act; they don't explain the system.
+- **Now strip (v1.4.0):** every protocol opens with a "Now" strip showing the current step and
+  its lead action = the step's **first item as authored** (warnings skipped), with this child's dose.
+  So put the action you want shown first in each phase's `items`. The step index is `speakIdx`
+  (shared with read-aloud), kept in sessionStorage `percPt.step`, and reset by New patient.
+  Dose values may wrap (no `nowrap`) so 200% text never scrolls sideways.
 - Navigation lives in the URL hash — `#p/<id>`, `#d/<id>`, `#s/<id>` — via `nav()` /
   `route()` / `popstate`, so refresh keeps the page and the phone back button works.
 - Storage: preferences (pins, theme, layout, text size, tab) in `localStorage perc`;
