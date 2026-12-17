@@ -6,7 +6,7 @@
 <title>Pediatric ER Companion</title>
 <!--
   Pediatric ER Companion — © 2026 Dr Vignesh N. All rights reserved.
-  Version: every "v1.3.9" in this file (top bar, disclaimer, footer) + CACHE in sw.js. Bump all together.
+  Version: every "v1.3.10" in this file (top bar, disclaimer, footer) + CACHE in sw.js. Bump all together.
 -->
 <meta name="description" content="Pediatric ER Companion — weight-based emergency protocols and doses for children, based on international paediatric guidelines.">
 <meta name="theme-color" content="#0B1F3A">
@@ -189,8 +189,11 @@ h2.sub{margin:1.375rem 0 .5rem;font-size:.6875rem;font-weight:600;letter-spacing
 
 /* ---------- Protocol ---------- */
 .phead{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
-.back,.pin{min-height:max(2.5rem,44px);padding:0 .875rem;border-radius:.625rem;border:var(--bw) solid var(--line);background:var(--surface);font-size:.875rem;font-weight:500}
-.pin[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
+.back,.pin{min-height:max(2.5rem,44px);padding:0 .75rem;margin-left:-.75rem;border-radius:.625rem;border:var(--bw) solid transparent;background:transparent;font-size:.875rem;font-weight:500;color:var(--muted)}
+.pin{margin:0 -.75rem 0 0;display:inline-flex;align-items:center;gap:.375rem}
+.back:hover,.pin:hover{background:var(--soft);color:var(--ink)}
+.pin[aria-pressed="true"]{color:var(--accent);font-weight:600}
+:root[data-app-theme="bright"] .back,:root[data-app-theme="bright"] .pin{border-color:var(--line);color:var(--ink);margin:0}
 .tag{display:inline-block;margin-top:1rem;padding:.1875rem .625rem;border-radius:99px;font-size:.75rem;font-weight:600;
   color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--surface))}
 :root[data-app-theme="night"] .tag{color:color-mix(in srgb,var(--c) 45%,white);background:color-mix(in srgb,var(--c) 25%,var(--surface))}
@@ -209,12 +212,13 @@ h1{margin:.375rem 0 .25rem;font-size:1.75rem;line-height:1.15;font-weight:700;le
 .phase ul{margin:0;padding-left:1.125rem}
 .phase li{margin:.1875rem 0;max-width:46rem;font-size:.9375rem}
 .dose{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.125rem .875rem;margin:.5rem 0;padding:.625rem .875rem;max-width:46rem;
-  background:var(--dose-bg);border:var(--bw) solid var(--line);border-left:3px solid var(--dose-line);border-radius:.625rem}
+  background:var(--dose-bg);border-left:4px solid var(--dose-line);border-radius:.625rem}
+:root[data-app-theme="bright"] .dose{border:var(--bw) solid var(--line);border-left:4px solid var(--dose-line)}
 .dose .drug{font-weight:600;font-size:.9375rem}
-.dose .calc{font-size:1.1875rem;font-weight:700;text-align:right;color:var(--dose);white-space:nowrap;letter-spacing:-0.01em}
+.dose .calc{font-size:1.375rem;font-weight:700;text-align:right;color:var(--dose);white-space:nowrap;letter-spacing:-0.01em}
 .dose .rule,.dose .note{font-size:.8125rem;color:var(--muted)}
-.dose .capped{color:var(--alarm);font-size:.75rem;font-weight:600;text-align:right}
-.recipe{margin:.5rem 0;padding:.625rem .875rem;max-width:46rem;font-size:.9375rem;background:var(--recipe-bg);border:var(--bw) dashed var(--line);border-radius:.625rem}
+.dose .capped{color:var(--muted);font-size:.75rem;font-weight:600;text-align:right}
+.recipe{margin:.5rem 0;padding:.625rem .875rem;max-width:46rem;font-size:.9375rem;border:var(--bw) dashed var(--line);border-radius:.625rem}
 .warn{margin:.5rem 0;padding:.625rem .875rem;max-width:46rem;font-size:.9375rem;font-weight:500;background:var(--alarm-bg);color:var(--alarm-ink);
   border-left:3px solid var(--alarm);border-radius:0 .625rem .625rem 0}
 .refs{margin-top:1.5rem;padding-top:.875rem;border-top:var(--bw) solid var(--line);max-width:46rem}
@@ -389,7 +393,7 @@ h2.dh{margin:1.25rem 0 .375rem;font-size:.6875rem;font-weight:600;letter-spacing
   <div class="gbox">
     <div class="ghead">
       <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#1D4ED8"/><path d="M41 24h18v17h17v18H59v17H41V59H24V41h17z" fill="#fff"/></svg>
-      <h2 id="gTitle">Pediatric ER Companion<span class="gbadge">v1.3.9</span></h2>
+      <h2 id="gTitle">Pediatric ER Companion<span class="gbadge">v1.3.10</span></h2>
     </div>
     <p class="gsub">Paediatric emergency decision-support · international guideline-based</p>
     <div class="gcard">
@@ -432,7 +436,7 @@ h2.dh{margin:1.25rem 0 .375rem;font-size:.6875rem;font-weight:600;letter-spacing
   <div class="wrap barin">
     <a class="brand" href="./" aria-label="Pediatric ER Companion — home">
       <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#1D4ED8"/><path d="M41 24h18v17h17v18H59v17H41V59H24V41h17z" fill="#fff"/></svg>
-      <span><span class="bname">Pediatric ER Companion</span><span class="bsub"><span class="ver">v1.3.9</span> · by Dr Vignesh N</span></span>
+      <span><span class="bname">Pediatric ER Companion</span><span class="bsub"><span class="ver">v1.3.10</span> · by Dr Vignesh N</span></span>
     </a>
     <div class="pt">
       <label class="wt"><span class="l">Weight</span><span class="wv"><input id="w" type="number" inputmode="decimal" min="0.5" max="150" step="0.1" placeholder="--" aria-label="Weight in kg"><b>kg</b></span></label>
@@ -474,7 +478,7 @@ h2.dh{margin:1.25rem 0 .375rem;font-size:.6875rem;font-weight:600;letter-spacing
 
 <footer class="site-foot">
   <div class="wrap">
-    <p><strong>Pediatric ER Companion</strong> <span class="ver">v1.3.9</span> · Created by <strong>Dr Vignesh N</strong>, PediaOS</p>
+    <p><strong>Pediatric ER Companion</strong> <span class="ver">v1.3.10</span> · Created by <strong>Dr Vignesh N</strong>, PediaOS</p>
     <p>Decision-support aid for trained clinicians. Verify every dose against the cited guidelines and your unit protocol. <button class="linkbtn" type="button" data-disclaimer>Read the disclaimer</button> · <button class="linkbtn" type="button" data-guide>How to use</button></p>
     <a class="sister" href="https://cbc.pediaos.com/" target="_blank" rel="noopener">
       <span class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 100 100"><polygon points="34,18 34,53.2 43.6,53.2 43.6,82 66,43.6 53.2,43.6 66,18" fill="#ffb020"/></svg></span>
@@ -1622,7 +1626,7 @@ function doseCalc(it){
 function doseHTML(it){
   const d = doseCalc(it);
   return `<div class="dose"><span class="drug">${it.d}</span><span class="calc">${d.calc}</span>
-    <span class="rule">${d.rule} · ${it.r}</span><span class="capped">${d.cap?"capped at max":""}</span>
+    <span class="rule">${d.rule} · ${it.r}</span><span class="capped">${d.cap?"max dose":""}</span>
     ${it.n?`<span class="note" style="grid-column:1/-1">${it.n}</span>`:""}</div>`;
 }
 function itemHTML(it){
@@ -1704,7 +1708,7 @@ function renderHome(){
 function renderProto(){
   const p = byId(cur), g = groupOf(cur), pinned = pins.includes(cur), dz = DRUGS.filter(d=>(d.p||[]).includes(cur));
   $("#proto").innerHTML = `<div class="phead"><button class="back" data-home>← All conditions</button>
-    <button class="pin" data-pin aria-pressed="${pinned}">${pinned?"Pinned":"Pin"}</button></div>
+    <button class="pin" data-pin aria-pressed="${pinned}"><span aria-hidden="true">${pinned?"★":"☆"}</span>${pinned?"Pinned":"Pin"}</button></div>
     <span class="tag" style="--c:${g.c}">${esc(g.name)}</span>
     <h1>${p.name}</h1><p class="src">${p.src}</p>` +
     (PREVIEW&&NEWP.has(cur) ? `<div class="pvnote">New protocol — pending review by Dr Vignesh N.</div>` : "") +
@@ -1714,7 +1718,7 @@ function renderProto(){
     `</div>` +
     (dz.length ? `<h2 class="dh">Drug library</h2><div class="chips">${dz.map(d=>`<button class="chip" data-opend="${d.id}">${d.n}</button>`).join("")}</div>` : "") +
     refsHTML(REFS[cur]||[]) +
-    `<p class="foot">Quick reference for trained clinicians. Doses are calculated from the weight entered and stop at the maximum single dose given in paediatric references (for most drugs this equals the usual adult dose, so it only affects larger children). Verify against the cited guidelines and your unit protocol before giving.</p>`;
+    `<p class="foot">Doses use the weight above and stop at the paediatric maximum single dose. Verify against the cited guidelines and your unit protocol before giving.</p>`;
 }
 
 /* ---------- drug ---------- */
@@ -1736,7 +1740,7 @@ function useHTML(d,u){
   if(u.rec) return `<div class="dind">${u.ind}</div><div class="recipe">${W?u.rec(W):"Enter weight to calculate."}</div>`;
   const c = doseCalc(u), v = volumes(d,u);
   return `<div class="dose"><span class="drug">${u.ind}</span><span class="calc">${c.calc}</span>
-    <span class="rule">${c.rule} · ${u.r}</span><span class="capped">${c.cap?"capped at max":""}</span>
+    <span class="rule">${c.rule} · ${u.r}</span><span class="capped">${c.cap?"max dose":""}</span>
     ${v.length?`<span class="vol" style="grid-column:1/-1">= ${v.join(" &nbsp;or&nbsp; ")}</span>`:""}
     ${u.n?`<span class="note" style="grid-column:1/-1">${u.n}</span>`:""}</div>`;
 }
@@ -1754,7 +1758,7 @@ function renderDrug(){
     (d.warn ? `<div class="warn">${d.warn}</div>` : "") +
     (inP.length ? `<h2 class="dh">Used in protocols</h2><div class="chips">${inP.map(id=>`<button class="chip" data-open="${id}">${byId(id).name}</button>`).join("")}</div>` : "") +
     refsHTML(DRUG_REFS) +
-    `<p class="foot">Doses match the protocols in this app and paediatric references; each stops at the paediatric maximum single dose (for most drugs the usual adult dose). Check the product label and your local formulary before giving.</p>`;
+    `<p class="foot">Doses stop at the paediatric maximum single dose. Check the product label and your local formulary before giving.</p>`;
 }
 
 /* ---------- scores & calculators ---------- */
@@ -2062,7 +2066,7 @@ try{ const t=JSON.parse(sessionStorage.getItem("percPt")||"null");
     if(t.SA) Object.assign(SA, t.SA); if(t.tbsa) tbsa=t.tbsa; } }catch(e){}
 try{ const s=JSON.parse(localStorage.getItem("perc")||"null");
   if(s){ if(Array.isArray(s.pins)) pins=s.pins; if(s.theme) theme=s.theme;
-    if(s.layout==="land") s.layout="tab"; /* Landscape was removed in v1.3.9 */
+    if(s.layout==="land") s.layout="tab"; /* Landscape was removed in v1.3.10 */
     if(LAYOUTS.includes(s.layout)) layout=s.layout; if(["a","p","d","s"].includes(s.sec)) sec=s.sec; if(TS.includes(s.ts)) tscale=s.ts; } }catch(e){}
 applyTheme();
 applyTS();
