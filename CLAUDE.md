@@ -59,6 +59,12 @@ Sister app of Code Blue Companion (`drvigneshn/cbc`, https://cbc.pediaos.com).
   So put the action you want shown first in each phase's `items`. The step index is `speakIdx`
   (shared with read-aloud), kept in sessionStorage `percPt.step`, and reset by New patient.
   Dose values may wrap (no `nowrap`) so 200% text never scrolls sideways.
+- **Bottom tab bar (v1.5.0):** `#tabbar` (All / Protocols / Drugs / Scores / Pinned) shows whenever
+  the layout is single-column (`body.tabbar-on`, i.e. not split/wide); the top section tabs are then
+  hidden. It slides away on scroll-down, returns on scroll-up, and hides while an input has focus
+  (keyboard). On a detail page it marks that page's section; tapping goes back to that list.
+  `sec="f"` (Pinned) exists only there — split layouts map it to All. Add new full-page chrome to
+  the `setModal` inert list alongside `#tabbar`.
 - Navigation lives in the URL hash — `#p/<id>`, `#d/<id>`, `#s/<id>` — via `nav()` /
   `route()` / `popstate`, so refresh keeps the page and the phone back button works.
 - Storage: preferences (pins, theme, layout, text size, tab) in `localStorage perc`;

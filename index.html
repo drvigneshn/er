@@ -6,7 +6,7 @@
 <title>Pediatric ER Companion</title>
 <!--
   Pediatric ER Companion — © 2026 Dr Vignesh N. All rights reserved.
-  Version: every "v1.4.0" in this file (top bar, disclaimer, footer) + CACHE in sw.js. Bump all together.
+  Version: every "v1.5.0" in this file (top bar, disclaimer, footer) + CACHE in sw.js. Bump all together.
 -->
 <meta name="description" content="Pediatric ER Companion — weight-based emergency protocols and doses for children, based on international paediatric guidelines.">
 <meta name="theme-color" content="#0B1F3A">
@@ -369,6 +369,24 @@ h2.dh{margin:1.25rem 0 .375rem;font-size:.6875rem;font-weight:600;letter-spacing
 .toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;max-width:calc(100vw - 2rem);padding:.625rem 1rem;border-radius:.75rem;background:#0B1F3A;color:#FFFFFF;font-size:.875rem;font-weight:500;box-shadow:var(--pop)}
 
 /* ---------- Footer ---------- */
+/* ---------- phone bottom tab bar (shown whenever the layout is single-column) ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--surface);border-top:var(--bw) solid var(--line);
+  padding:0 max(.25rem,env(safe-area-inset-left,0px)) env(safe-area-inset-bottom,0px) max(.25rem,env(safe-area-inset-right,0px));
+  box-shadow:0 -6px 16px -12px rgba(15,23,42,.45);transition:transform .2s ease}
+.tabbar[hidden]{display:none}
+.tabbar.away{transform:translateY(110%)}
+@media (prefers-reduced-motion:reduce){ .tabbar{transition:none} }
+.tabbar button{flex:1 1 0;min-width:0;min-height:3.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.125rem;
+  border:0;background:none;color:var(--muted);font-size:.75rem;font-weight:500;padding:.375rem .125rem}
+.tabbar button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tabbar svg{width:1.5rem;height:1.5rem;padding:.125rem .875rem;box-sizing:content-box;border-radius:99px}
+.tabbar button[aria-current="page"]{color:var(--ink);font-weight:600}
+.tabbar button[aria-current="page"] svg{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
+:root[data-app-theme="bright"] .tabbar button[aria-current="page"] svg{background:var(--accent);color:var(--on-accent)}
+body.tabbar-on #homeList>.tabs{display:none}
+body.tabbar-on .site-foot{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))}
+body.tabbar-on .toast{bottom:calc(4.75rem + env(safe-area-inset-bottom,0px))}
+body.tabbar-on:has(input:focus,select:focus,textarea:focus) .tabbar{display:none}  /* keyboard open */
 .site-foot{border-top:var(--bw) solid var(--line);background:var(--surface);padding:1.5rem 1rem calc(1.5rem + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:.8125rem}
 .site-foot .wrap{display:grid;gap:.5rem;justify-items:center;text-align:center;min-width:0}
 .site-foot .wrap>*{max-width:100%;overflow-wrap:anywhere}
@@ -420,7 +438,7 @@ h2.dh{margin:1.25rem 0 .375rem;font-size:.6875rem;font-weight:600;letter-spacing
   <div class="gbox">
     <div class="ghead">
       <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#1D4ED8"/><path d="M41 24h18v17h17v18H59v17H41V59H24V41h17z" fill="#fff"/></svg>
-      <h2 id="gTitle">Pediatric ER Companion<span class="gbadge">v1.4.0</span></h2>
+      <h2 id="gTitle">Pediatric ER Companion<span class="gbadge">v1.5.0</span></h2>
     </div>
     <p class="gsub">Paediatric emergency decision-support · international guideline-based</p>
     <div class="gcard">
@@ -463,7 +481,7 @@ h2.dh{margin:1.25rem 0 .375rem;font-size:.6875rem;font-weight:600;letter-spacing
   <div class="wrap barin">
     <a class="brand" href="./">
       <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#1D4ED8"/><path d="M41 24h18v17h17v18H59v17H41V59H24V41h17z" fill="#fff"/></svg>
-      <span><span class="bname">Pediatric ER Companion</span><span class="bsub"><span class="ver">v1.4.0</span> · by Dr Vignesh N</span></span><span class="sr-only"> — home</span>
+      <span><span class="bname">Pediatric ER Companion</span><span class="bsub"><span class="ver">v1.5.0</span> · by Dr Vignesh N</span></span><span class="sr-only"> — home</span>
     </a>
     <div class="pt">
       <label class="wt"><span class="l">Weight</span><span class="wv"><input id="w" type="number" inputmode="decimal" min="0.5" max="150" step="0.1" placeholder="--" aria-label="Weight in kg"><b>kg</b></span></label>
@@ -503,9 +521,17 @@ h2.dh{margin:1.25rem 0 .375rem;font-size:.6875rem;font-weight:600;letter-spacing
   <section id="proto" hidden></section>
 </main>
 
+<nav class="tabbar" id="tabbar" aria-label="Sections" hidden>
+  <button type="button" data-tb="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span>All</span></button>
+  <button type="button" data-tb="p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg><span>Protocols</span></button>
+  <button type="button" data-tb="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 20.5a5 5 0 0 1-7-7l6-6a5 5 0 0 1 7 7z"/><path d="M8.5 8.5l7 7"/></svg><span>Drugs</span></button>
+  <button type="button" data-tb="s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg><span>Scores</span></button>
+  <button type="button" data-tb="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg><span>Pinned</span></button>
+</nav>
+
 <footer class="site-foot">
   <div class="wrap">
-    <p><strong>Pediatric ER Companion</strong> <span class="ver">v1.4.0</span> · Created by <strong>Dr Vignesh N</strong>, PediaOS</p>
+    <p><strong>Pediatric ER Companion</strong> <span class="ver">v1.5.0</span> · Created by <strong>Dr Vignesh N</strong>, PediaOS</p>
     <p>Decision-support aid for trained clinicians. Verify every dose against the cited guidelines and your unit protocol. <button class="linkbtn" type="button" data-disclaimer>Read the disclaimer</button> · <button class="linkbtn" type="button" data-guide>How to use</button></p>
     <a class="sister" href="https://cbc.pediaos.com/" target="_blank" rel="noopener">
       <span class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 100 100"><polygon points="34,18 34,53.2 43.6,53.2 43.6,82 66,43.6 53.2,43.6 66,18" fill="#ffb020"/></svg></span>
@@ -1718,6 +1744,10 @@ function renderHome(){
         is("Drugs", DRUGS.length, DCLS.map(c=>ig(c.name, c.c, DRUGS.filter(d=>d.cls===c.id).sort((a,b)=>a.n.localeCompare(b.n)).map(d=>il("opend", d.id, d.n, det==="d"&&curD===d.id))))) +
         is("Scores &amp; calculators", SCORES.length, [["Scores","#0E7490","score"],["Calculators & reference","#475467","calc"]].map(([nm,c,gp])=>ig(nm, c, SCORES.filter(s=>s.grp===gp).map(s=>il("opens", s.id, s.n, det==="s"&&curS===s.id))))) +
         `</div>`;
+    } else if(sec==="f"){
+      const ps = pins.filter(byId);
+      h += `<h2 class="sub">Pinned protocols</h2>` + (ps.length ? `<div class="band">${ps.map(id=>rowP(id, groupOf(id).name)).join("")}</div>`
+        : `<div class="empty">Nothing pinned yet. Open a protocol and tap <b>☆ Pin</b> to keep it here.</div>`);
     } else if(sec==="p"){
       h += pinnedHTML();
       h += `<h2 class="sub">Browse by system</h2><div class="bands">` + G.map(g=>band(g.name, g.c, g.ids.map(id=>rowP(id)).join(""), g.ids.length)).join("") + `</div>`;
@@ -1886,6 +1916,8 @@ function show(v){
   b.classList.toggle("split", split);
   b.classList.toggle("wide", can && !det);
   b.classList.toggle("mode-mobile", layout==="mobile");
+  if(can && sec==="f") sec="a";   /* Pinned is a bottom-bar view; the split list shows pins under All */
+  b.classList.toggle("tabbar-on", !can); $("#tabbar").hidden = can; $("#tabbar").classList.remove("away"); tabbarState();
   $("#home").hidden = !split && v!=="home";
   $("#proto").hidden = !split && v!=="proto";
   renderHome();
@@ -1915,6 +1947,21 @@ function openP(id){ nav("p/"+id); }
 function openD(id){ nav("d/"+id); }
 function openS(id){ nav("s/"+id); }
 function goHome(){ if(history.state && history.state.app && history.state.prev==="") history.back(); else nav(""); }
+/* Bottom tab bar (single-column layouts): same sections as the top tabs, plus Pinned.
+   On a detail page it marks the section of what is open; tapping goes back to that list. */
+function tabbarState(){
+  const q=$("#q").value.trim(), on = det ? det : (q ? null : sec);
+  document.querySelectorAll("[data-tb]").forEach(b=>{ if(b.dataset.tb===on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+}
+function tabTo(id){
+  sec=id; save(); $("#q").value="";
+  if(det) goHome(); else { renderHome(); window.scrollTo({top:0}); }
+  tabbarState();
+}
+let lastY=0;
+addEventListener("scroll",()=>{ const y=scrollY, tb=$("#tabbar"); if(tb.hidden) return;
+  if(y>lastY+8 && y>240) tb.classList.add("away"); else if(y<lastY-8 || y<240) tb.classList.remove("away");
+  if(Math.abs(y-lastY)>8) lastY=y; }, {passive:true});
 
 /* ---------- new patient, toast, how-to guide ---------- */
 let toastT=null;
@@ -1932,7 +1979,7 @@ function newPatient(){
 let modalBack=null;
 function setModal(on){
   if(on){ const a=document.activeElement; if(a && a!==document.body && !a.closest("#gate,#guide")) modalBack=a; }
-  document.querySelectorAll("header.bar,main,footer.site-foot").forEach(el=>{ el.inert=on; });
+  document.querySelectorAll("header.bar,main,footer.site-foot,#tabbar").forEach(el=>{ el.inert=on; });
   if(!on && modalBack){ if(modalBack.isConnected) modalBack.focus({preventScroll:true}); modalBack=null; }
 }
 function openGuide(){ toggleDisp(false); setModal(true); $("#guide").hidden=false; document.body.classList.add("gated"); $("#guideOk").focus({preventScroll:true}); }
@@ -2074,12 +2121,13 @@ $("#age").innerHTML += ages.map((a,i)=>`<option value="${i}">${a.l} (~${a.w} kg)
 $("#age").addEventListener("change",()=>{const i=$("#age").value; if(i!=="") setW(ages[i].w, true);});
 
 /* ---------- events ---------- */
-$("#q").addEventListener("input",renderHome);
+$("#q").addEventListener("input",()=>{ renderHome(); tabbarState(); });
 document.addEventListener("click",e=>{
   if(!$("#disp").hidden && !e.target.closest("#disp,#dispBtn")) toggleDisp(false);
   const o=e.target.closest("[data-open]"); if(o){ openP(o.dataset.open); return; }
   const od=e.target.closest("[data-opend]"); if(od){ openD(od.dataset.opend); return; }
   const os=e.target.closest("[data-opens]"); if(os){ openS(os.dataset.opens); return; }
+  const tb=e.target.closest("[data-tb]"); if(tb){ tabTo(tb.dataset.tb); return; }
   const sc=e.target.closest("[data-sec]"); if(sc){ sec=sc.dataset.sec; save(); renderHome(); return; }
   const sa=e.target.closest("[data-sa]"); if(sa){ const [i,v]=sa.dataset.sa.split(":").map(Number); SA[curS].v[i]=v; save(); renderScore(); return; }
   if(e.target.closest("[data-sclear]")){ SA[curS]={young:SA[curS].young, v:[]}; save(); renderScore(); return; }
@@ -2120,8 +2168,8 @@ try{ const t=JSON.parse(sessionStorage.getItem("percPt")||"null");
     if(t.SA) Object.assign(SA, t.SA); if(t.tbsa) tbsa=t.tbsa; if(t.step) stepMem=t.step; } }catch(e){}
 try{ const s=JSON.parse(localStorage.getItem("perc")||"null");
   if(s){ if(Array.isArray(s.pins)) pins=s.pins; if(s.theme) theme=s.theme;
-    if(s.layout==="land") s.layout="tab"; /* Landscape was removed in v1.4.0 */
-    if(LAYOUTS.includes(s.layout)) layout=s.layout; if(["a","p","d","s"].includes(s.sec)) sec=s.sec; if(TS.includes(s.ts)) tscale=s.ts; } }catch(e){}
+    if(s.layout==="land") s.layout="tab"; /* Landscape was removed in v1.5.0 */
+    if(LAYOUTS.includes(s.layout)) layout=s.layout; if(["a","p","d","s","f"].includes(s.sec)) sec=s.sec; if(TS.includes(s.ts)) tscale=s.ts; } }catch(e){}
 applyTheme();
 applyTS();
 applyLayoutBtns();
