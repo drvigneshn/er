@@ -6,7 +6,7 @@
 <title>Pediatric ER Companion</title>
 <!--
   Pediatric ER Companion — © 2026 Dr Vignesh N. All rights reserved.
-  Version: every "v1.5.0" in this file (top bar, disclaimer, footer) + CACHE in sw.js. Bump all together.
+  Version: every "v1.6.0" in this file (top bar, disclaimer, footer) + CACHE in sw.js. Bump all together.
 -->
 <meta name="description" content="Pediatric ER Companion — weight-based emergency protocols and doses for children, based on international paediatric guidelines.">
 <meta name="theme-color" content="#0B1F3A">
@@ -131,6 +131,20 @@ button{cursor:pointer}
 @media (max-width:419px){
   .newpt .lg{display:none} .newpt .sm{display:inline}
 }
+/* phones: one row (logo · weight · age · voice · menu), like PICU Companion. New patient is in the menu. */
+@media (max-width:559px){
+  .barin{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand pt tools";gap:.375rem;padding:.5rem .75rem}
+  .brand>span:not(.sr-only){display:none}
+  .pt{gap:.375rem}
+  .newpt{display:none}
+  .bar .wt{padding:0 .5rem}
+  #w{width:2.2em}
+  #age{flex:1;min-width:0;max-width:9rem;font-size:.8125rem;padding:0 .375rem}
+  .pt{flex-wrap:wrap}
+  #wnote{flex-basis:100%}
+}
+.mnew{display:none;align-items:center;justify-content:center;width:100%;min-height:max(2.75rem,44px);margin:0 0 .5rem;border:var(--bw) solid var(--alarm);border-radius:.5rem;background:transparent;color:var(--alarm);font-weight:600;font-size:.875rem}
+@media (max-width:559px){ .mnew{display:flex} }
 
 /* Display panel (text size, layout, theme) */
 .disp{position:absolute;right:1rem;top:calc(100% + .375rem);width:min(21rem,calc(100vw - 2rem));z-index:30;color:var(--ink);
@@ -230,13 +244,18 @@ h1{margin:.375rem 0 .25rem;font-size:1.75rem;line-height:1.15;font-weight:700;le
 .phase.cur .time::after{content:"Now";padding:0 .3125rem;border-radius:.25rem;background:var(--accent);color:var(--on-accent);font-size:.6875rem;letter-spacing:.04em;line-height:1.35rem}
 .phase ul{margin:0;padding-left:1.125rem}
 .phase li{margin:.1875rem 0;max-width:46rem;font-size:.9375rem}
-.dose{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,max-content);gap:.125rem .875rem;margin:.5rem 0;padding:.625rem .875rem;max-width:46rem;
+.dose{display:block;margin:.5rem 0;padding:.75rem .875rem;max-width:46rem;
   background:var(--dose-bg);border-left:4px solid var(--dose-line);border-radius:.625rem}
 :root[data-app-theme="bright"] .dose{border:var(--bw) solid var(--line);border-left:4px solid var(--dose-line)}
-.dose .drug{font-weight:600;font-size:.9375rem}
-.dose .calc{font-size:1.375rem;font-weight:700;text-align:right;color:var(--dose);letter-spacing:-0.01em}
-.dose .rule,.dose .note{font-size:.8125rem;color:var(--muted)}
-.dose .capped{color:var(--muted);font-size:.75rem;font-weight:600;text-align:right}
+.dose .drug{display:block;font-weight:600;font-size:.9375rem}
+.dose .calc{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .5rem;margin:.125rem 0 .0625rem;font-size:1.75rem;font-weight:750;line-height:1.2;letter-spacing:-0.02em;color:var(--dose)}
+.dose .calc small{font-size:.57em;font-weight:600;letter-spacing:0}
+.dose .calc .eq{font-size:1.0625rem;font-weight:600;color:var(--muted)}
+.dose .calc .ml{color:var(--ink)}
+.dose .calc.nw{font-size:1rem;font-weight:600;color:var(--muted)}
+.dose .rule,.dose .note,.dose .vol{display:block;font-size:.8125rem;color:var(--muted)}
+.dose .note{margin-top:.25rem}
+.dose .capped{font-weight:600}
 .recipe{margin:.5rem 0;padding:.625rem .875rem;max-width:46rem;font-size:.9375rem;border:var(--bw) dashed var(--line);border-radius:.625rem}
 .warn{margin:.5rem 0;padding:.625rem .875rem;max-width:46rem;font-size:.9375rem;font-weight:500;background:var(--alarm-bg);color:var(--alarm-ink);
   border-left:3px solid var(--alarm);border-radius:0 .625rem .625rem 0}
@@ -294,7 +313,7 @@ h2.dh{margin:1.25rem 0 .375rem;font-size:.6875rem;font-weight:600;letter-spacing
 .forms .fl{font-size:.6875rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-right:.125rem}
 .fchip{padding:.1875rem .625rem;border-radius:99px;border:var(--bw) solid var(--line);background:var(--surface);font-size:.8125rem;font-weight:600}
 .ccheck{margin:.5rem 0;padding:.625rem .875rem;max-width:46rem;border-radius:.625rem;background:var(--warn-bg);color:var(--warn-ink);border:var(--bw) solid var(--warn-line);font-size:.875rem}
-.dose .vol{font-size:.875rem;color:var(--ink)}
+.dose .vol{font-size:.875rem;color:var(--ink);margin-top:.25rem}
 .dose .vol b{color:var(--dose)}
 .dind{margin:.75rem 0 0;font-weight:600;font-size:.9375rem}
 .dnote{margin:.5rem 0;font-size:.875rem;color:var(--muted);max-width:46rem}
@@ -438,7 +457,7 @@ body.tabbar-on:has(input:focus,select:focus,textarea:focus) .tabbar{display:none
   <div class="gbox">
     <div class="ghead">
       <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#1D4ED8"/><path d="M41 24h18v17h17v18H59v17H41V59H24V41h17z" fill="#fff"/></svg>
-      <h2 id="gTitle">Pediatric ER Companion<span class="gbadge">v1.5.0</span></h2>
+      <h2 id="gTitle">Pediatric ER Companion<span class="gbadge">v1.6.0</span></h2>
     </div>
     <p class="gsub">Paediatric emergency decision-support · international guideline-based</p>
     <div class="gcard">
@@ -481,7 +500,7 @@ body.tabbar-on:has(input:focus,select:focus,textarea:focus) .tabbar{display:none
   <div class="wrap barin">
     <a class="brand" href="./">
       <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#1D4ED8"/><path d="M41 24h18v17h17v18H59v17H41V59H24V41h17z" fill="#fff"/></svg>
-      <span><span class="bname">Pediatric ER Companion</span><span class="bsub"><span class="ver">v1.5.0</span> · by Dr Vignesh N</span></span><span class="sr-only"> — home</span>
+      <span><span class="bname">Pediatric ER Companion</span><span class="bsub"><span class="ver">v1.6.0</span> · by Dr Vignesh N</span></span><span class="sr-only"> — home</span>
     </a>
     <div class="pt">
       <label class="wt"><span class="l">Weight</span><span class="wv"><input id="w" type="number" inputmode="decimal" min="0.5" max="150" step="0.1" placeholder="--" aria-label="Weight in kg"><b>kg</b></span></label>
@@ -494,6 +513,7 @@ body.tabbar-on:has(input:focus,select:focus,textarea:focus) .tabbar{display:none
       <button class="ibtn" id="dispBtn" type="button" aria-expanded="false" aria-controls="disp" title="Menu: text size, layout, colour mode, help" aria-label="Menu: text size, layout, colour mode, help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
     <div class="disp" id="disp" hidden>
+      <button type="button" class="mnew" id="mNew">New patient</button>
       <h4>Text size</h4>
       <div class="tsrow"><button type="button" data-ts="-1" aria-label="Smaller text">A−</button><span id="tsVal">100%</span><button type="button" data-ts="1" aria-label="Larger text">A+</button></div>
       <h4>Layout</h4>
@@ -531,7 +551,7 @@ body.tabbar-on:has(input:focus,select:focus,textarea:focus) .tabbar{display:none
 
 <footer class="site-foot">
   <div class="wrap">
-    <p><strong>Pediatric ER Companion</strong> <span class="ver">v1.5.0</span> · Created by <strong>Dr Vignesh N</strong>, PediaOS</p>
+    <p><strong>Pediatric ER Companion</strong> <span class="ver">v1.6.0</span> · Created by <strong>Dr Vignesh N</strong>, PediaOS</p>
     <p>Decision-support aid for trained clinicians. Verify every dose against the cited guidelines and your unit protocol. <button class="linkbtn" type="button" data-disclaimer>Read the disclaimer</button> · <button class="linkbtn" type="button" data-guide>How to use</button></p>
     <a class="sister" href="https://cbc.pediaos.com/" target="_blank" rel="noopener">
       <span class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 100 100"><polygon points="34,18 34,53.2 43.6,53.2 43.6,82 66,43.6 53.2,43.6 66,18" fill="#ffb020"/></svg></span>
@@ -1677,11 +1697,22 @@ function doseCalc(it){
   if(it.c && !hi) calc += ` = ${f(a/it.c)} ml`;
   return {calc, rule, cap};
 }
+/* readout, shared look with PICU Companion: big dose = big volume, then strength · rule.
+   Display only: the numbers come unchanged from doseCalc / doseNums. */
+function numU(s){ const m=String(s).match(/^([\d.,–]+)\s+(.+)$/); return m?`${m[1]}<small> ${m[2]}</small>`:s; }
+function readout(d, vol){
+  if(d.noW) return `<span class="calc nw">Enter weight</span>`;
+  if(!d.calc) return "";
+  const p=d.calc.split(" = "), ml=p[1]||(vol&&vol.ml);
+  return `<span class="calc"><span class="v">${numU(p[0])}</span>${ml?`<span class="eq" aria-hidden="true">=</span><span class="ml"><span class="sr-only">equals </span>${numU(ml)}</span>`:""}</span>`;
+}
+function ruleLine(d, r, of){
+  return `<span class="rule">${of?`of ${of} · `:""}${d.rule} · ${r}${d.cap?` · <span class="capped">max dose</span>`:""}</span>`;
+}
 function doseHTML(it){
   const d = doseCalc(it);
-  return `<div class="dose"><span class="drug">${it.d}</span><span class="calc">${d.calc}</span>
-    <span class="rule">${d.rule} · ${it.r}</span><span class="capped">${d.cap?"max dose":""}</span>
-    ${it.n?`<span class="note" style="grid-column:1/-1">${it.n}</span>`:""}</div>`;
+  return `<div class="dose"><span class="drug">${it.d}</span>${readout(d)}${ruleLine(d, it.r)}
+    ${it.n?`<span class="note">${it.n}</span>`:""}</div>`;
 }
 function itemHTML(it){
   if(typeof it==="string") return `<li>${it}</li>`;
@@ -1810,20 +1841,20 @@ function doseNums(it){   // same clamping as doseCalc, as numbers
   if(it.max){ if(a>it.max)a=it.max; if(b&&b>it.max)b=it.max; }
   return [a,b];
 }
-function volumes(d,u){
+function volParts(d,u){
   if(!W || u.fixed || !d.forms) return [];
   const [a,b] = doseNums(u);
   const keys = u.f ? [].concat(u.f) : Object.keys(d.forms);
   return keys.map(k=>d.forms[k]).filter(fm=>fm && fm.u===u.u)
-    .map(fm=>`<b>${f(a/fm.c)}${b&&b!==a?"–"+f(b/fm.c):""} ml</b> of ${fm.l}`);
+    .map(fm=>({ml:`${f(a/fm.c)}${b&&b!==a?"–"+f(b/fm.c):""} ml`, of:fm.l}));
 }
+function volumes(d,u){ return volParts(d,u).map(v=>`<b>${v.ml}</b> of ${v.of}`); }
 function useHTML(d,u){
   if(u.rec) return `<div class="dind">${u.ind}</div><div class="recipe">${W?u.rec(W):"Enter weight to calculate."}</div>`;
-  const c = doseCalc(u), v = volumes(d,u);
-  return `<div class="dose"><span class="drug">${u.ind}</span><span class="calc">${c.calc}</span>
-    <span class="rule">${c.rule} · ${u.r}</span><span class="capped">${c.cap?"max dose":""}</span>
-    ${v.length?`<span class="vol" style="grid-column:1/-1">= ${v.join(" &nbsp;or&nbsp; ")}</span>`:""}
-    ${u.n?`<span class="note" style="grid-column:1/-1">${u.n}</span>`:""}</div>`;
+  const c = doseCalc(u), vp = volParts(d,u), one = vp.length===1 && !c.calc.includes(" = ") ? vp[0] : null, v = volumes(d,u);
+  return `<div class="dose"><span class="drug">${u.ind}</span>${readout(c, one)}${ruleLine(c, u.r, one&&one.of)}
+    ${v.length>1?`<span class="vol">= ${v.join(" &nbsp;or&nbsp; ")}</span>`:""}
+    ${u.n?`<span class="note">${u.n}</span>`:""}</div>`;
 }
 function renderDrug(){
   const d = dById(curD), c = clsOf(d.cls), forms = d.forms ? Object.values(d.forms) : [], inP = (d.p||[]).filter(byId);
@@ -2158,6 +2189,7 @@ $("#dispBtn").addEventListener("click",()=>toggleDisp($("#disp").hidden));
 $("#gateOk").addEventListener("click",()=>{ closeGate(); firstRunGuide(); });
 $("#guideOk").addEventListener("click",closeGuide);
 $("#newPt").addEventListener("click",newPatient);
+$("#mNew").addEventListener("click",()=>{ toggleDisp(false); newPatient(); });
 
 function save(){
   try{ localStorage.setItem("perc",JSON.stringify({pins,theme,layout,ts:tscale,sec})) }catch(e){}
@@ -2168,7 +2200,7 @@ try{ const t=JSON.parse(sessionStorage.getItem("percPt")||"null");
     if(t.SA) Object.assign(SA, t.SA); if(t.tbsa) tbsa=t.tbsa; if(t.step) stepMem=t.step; } }catch(e){}
 try{ const s=JSON.parse(localStorage.getItem("perc")||"null");
   if(s){ if(Array.isArray(s.pins)) pins=s.pins; if(s.theme) theme=s.theme;
-    if(s.layout==="land") s.layout="tab"; /* Landscape was removed in v1.5.0 */
+    if(s.layout==="land") s.layout="tab"; /* Landscape was removed in v1.6.0 */
     if(LAYOUTS.includes(s.layout)) layout=s.layout; if(["a","p","d","s","f"].includes(s.sec)) sec=s.sec; if(TS.includes(s.ts)) tscale=s.ts; } }catch(e){}
 applyTheme();
 applyTS();

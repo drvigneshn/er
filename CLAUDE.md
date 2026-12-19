@@ -65,6 +65,16 @@ Sister app of Code Blue Companion (`drvigneshn/cbc`, https://cbc.pediaos.com).
   (keyboard). On a detail page it marks that page's section; tapping goes back to that list.
   `sec="f"` (Pinned) exists only there — split layouts map it to All. Add new full-page chrome to
   the `setModal` inert list alongside `#tabbar`.
+- **Shared PediaOS look with PICU Companion (v1.6.0, `drvigneshn/picu`):** both apps use the navy
+  bar, weight in the bar, ≡ menu and bottom tabs on phones. CBC is deliberately left as it is.
+  - Phones (<560px): the bar is **one row**: logo · weight · age · voice · ≡ (62px, was ~117px).
+    "New patient" moves into the ≡ menu (`#mNew`, `.mnew`); from 560px it stays in the bar.
+    *Trigger: the two-row bar took ~20% of a 390px screen before any protocol content.*
+  - Dose readout: **big dose = big volume**, left-aligned under the drug/indication, then
+    "of <strength> · rule · route · max dose" in one muted line (`readout()`, `ruleLine()`).
+    When a drug has more than one matching strength the volumes stay on their own "= … or …" line.
+    Display only: numbers still come from `doseCalc` / `doseNums`, which `tests/check.mjs` checks.
+    ER keeps its blue dose colour (red = danger here); PICU uses red for doses.
 - Navigation lives in the URL hash — `#p/<id>`, `#d/<id>`, `#s/<id>` — via `nav()` /
   `route()` / `popstate`, so refresh keeps the page and the phone back button works.
 - Storage: preferences (pins, theme, layout, text size, tab) in `localStorage perc`;
